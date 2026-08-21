@@ -1,0 +1,30 @@
+{
+				"chart": {
+					"formatnumberscale":"0",
+					"caption": "DELTON PNEUMATICS",
+					"subCaption": "Days Wise Quotation Reports ",
+					"xAxisName": "Daily",
+					"theme": "zune"
+				},
+				"data":[{ 
+						"label":"Monday\n\n12th Feb 2018",
+	             		"value":"8"
+					} ,{ 
+						"label":"Tuesday\n\n13th Feb 2018",
+	             		"value":"0"
+					} ,{ 
+						"label":"Wednesday\n\n14th Feb 2018",
+	             		"value":"0"
+					} ,{ 
+						"label":"Thursday\n\n15th Feb 2018",
+	             		"value":"0"
+					} ,{ 
+						"label":"Friday\n\n16th Feb 2018",
+	             		"value":"0"
+					} ,{ 
+						"label":"Saturday\n\n17th Feb 2018",
+	             		"value":"0"
+					} ,{ 
+						"label":"Sunday\n\n18th Feb 2018",
+	             		"value":"0"
+					} ]}

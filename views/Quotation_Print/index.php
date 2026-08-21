@@ -1,0 +1,148 @@
+<div id="Dashbord_Msg">
+	<?php  
+		echo '<h3><i class="fa fa-info-circle"></i>Manage Quotation Print </h3>';
+	?>
+</div>
+<?php   $Error = Session::get('Error'); if(!empty($Error)){ echo '<div class="Error" style="display:block;">';echo $Error;echo '</div>';unset($_SESSION['Error']);} ?>
+<?php   $Success = Session::get('Success'); if(!empty($Success)) { echo '<div class="Success" style="display:block;">'; echo $Success; unset($_SESSION['Success']); echo '</div>'; } ?>
+<?php 
+	echo '<input type="hidden" value="'.$Email.'" id="admin_or_emp">';
+?>
+<div id="data_Insert">
+	<div id="links_tabs">
+		<a href="<?php   echo URL;?>Quotation_Entry" class="prese"><i class="fa fa-align-justify"></i>Quotation Print</a>
+		
+	</div>
+	
+	<div id="data_div">
+	<label style="width:60px;">Search <font color="red">*</font> </label><input type="text" id="Search" placeholder="Company Name.." style="padding:6px;width:300px;">
+	
+
+		<table id="data_border" style="border-collapse: collapse">
+			
+			<thead>
+				<tr>
+					<td class="main_span" style="width:30%;">Company Name</td><td class="main_span" style="width:8%;">Date</td><td class="main_span" style="width:8%;">Time</td><td class="main_span" style="width:10%;">Qt No</td><td class="main_span" style="width:18%;">Print</td>
+				</tr>
+			</thead>
+
+			<tbody id="Customer_Details_Data_Div_">
+				<tr id="img_"><td><img src="<?php echo URL;?>public/images/loader_H.gif"></td></tr>
+			</tbody>
+
+		</table>
+
+	</div>
+	
+</div>
+
+<p id="legend2"></p>
+<div class="holder"></div>
+
+<link href="<?php   echo URL;?>public/css/animate.css" rel="stylesheet" type="text/css" />
+<script src="<?php   echo URL;?>public/js/jPages.min.js" type="text/javascript"></script>
+<script src="<?php   echo URL;?>public/js/Pagination.js" type="text/javascript"></script>
+<link href="<?php   echo URL;?>public/css/P_Style.css" rel="stylesheet" type="text/css" />
+<script>
+	$(document).ready(function () {
+		$.getJSON(URL+"json/save_quotation_data.json",function (data) {
+			$('#Customer_Details_Data_Div_').html('');
+
+			$.each(data, function(i, item) {
+				if($('#admin_or_emp').val() == 'admin@bheru.in'){
+					
+					if(data[i].print_root == 'Edit'){
+						var print_ = '<a href="'+URL+'Quotation_Entry/Quotation_Edit_Print/'+data[i].q_s_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a>';
+					}else{
+						var print_ = '<a href="'+URL+'Quotation_Entry/Quotation_Print/'+data[i].q_s_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a>';
+					}
+					$('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;">'+capitaliseFirstLetter(data[i].company_name)+'</td><td class="data_span" style="width:8%;">'+data[i].date_+'</td><td class="data_span" style="width:8%;">'+data[i].time_+'</td><td class="data_span" style="width:10%;">'+data[i].quotation_number+'</td><td class="data_span" style="padding-top:0px;width:8%;">'+print_+'</td></tr>');
+				
+				}else{
+				   if(item.made_it.match($('#admin_or_emp').val())){
+				   	// $('#Customer_Details_Data_Div_').append('<li>'+item.person_name+'</li>');
+						$('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;">'+capitaliseFirstLetter(data[i].company_name)+'</td><td class="data_span" style="width:8%;">'+data[i].date_+'</td><td class="data_span" style="width:8%;">'+data[i].time_+'</td><td class="data_span" style="width:10%;">'+data[i].quotation_number+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'Quotation_Entry/Quotation_Print/'+data[i].q_s_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a></td></tr>');
+					
+				   }
+			   }
+			});
+			
+
+			$("div.holder").jPages({
+	            containerID: "Customer_Details_Data_Div_",
+	            perPage: 10,
+	            keyBrowse: true,
+	            scrollBrowse: false,
+	            animation: "flipInX",
+	            callback: function (pages,items) {
+	                $("#legend1").html("Page " + pages.current + " of " + pages.count);
+	                $("#legend2").html("Elements "+items.range.start + " - " + items.range.end + " of " + items.count);
+	            }
+	       });
+		});
+	
+		$('#Search').keyup(function(){
+			$(this).autocomplete({
+		      source: getData(),
+		      minLength: 3,
+		      select: function(event, data) {
+		      	//alert(data.item.company_name);
+		      	Customer_Details_Scr(data.item.company_name);
+		      }
+		  	});
+		});
+
+	});
+
+function Customer_Details_Scr(id){
+	$.getJSON(URL+"json/save_quotation_data.json",function (data) {
+		$('#Customer_Details_Data_Div_').html('');
+			
+			$.each(data, function(i, item) {
+				if($('#admin_or_emp').val() == 'admin@bheru.in' || $('#admin_or_emp').val() != 'admin@bheru.in'){
+					if(item.company_name.match(id)){
+						
+						$('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;">'+capitaliseFirstLetter(data[i].company_name)+'</td><td class="data_span" style="width:8%;">'+data[i].date_+'</td><td class="data_span" style="width:8%;">'+data[i].time_+'</td><td class="data_span" style="width:10%;">'+data[i].quotation_number+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'Quotation_Entry/Quotation_Print/'+data[i].q_s_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a></td></tr>');
+					}
+				}else{
+				   if(item.made_it.match($('#admin_or_emp').val())){
+					   if(item.company_name.match(id)){
+					 	 	$('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;">'+capitaliseFirstLetter(data[i].company_name)+'</td><td class="data_span" style="width:8%;">'+data[i].date_+'</td><td class="data_span" style="width:8%;">'+data[i].time_+'</td><td class="data_span" style="width:10%;">'+data[i].quotation_number+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'Quotation_Entry/Quotation_Print/'+data[i].q_s_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a></td></tr>');
+					   }	
+					}
+			   }
+			});
+			
+			$("div.holder").jPages({
+	            containerID: "Customer_Details_Data_Div_",
+	            perPage: 10,
+	            keyBrowse: true,
+	            scrollBrowse: false,
+	            animation: "flipInX",
+	            callback: function (pages,items) {
+	            	if(items.count == 0){
+	            		$('#Customer_Details_Data_Div_').html('<tr><td style="color:red;">Data Not Found..?</td></tr>');
+	            	}
+	                $("#legend1").html("Page " + pages.current + " of " + pages.count);
+	                $("#legend2").html("Elements "+items.range.start + " - " + items.range.end + " of " + items.count);
+	            }
+	       });
+		});
+}
+function getData(url) {
+    var data;
+    $.ajax({
+        async: false, //thats the trick
+         url: URL+"json/save_customer_details.json",
+        dataType: 'json',
+        success: function(response){
+           data = response;
+        }
+    });
+    return data;
+}
+function capitaliseFirstLetter(string)
+{
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+</script>

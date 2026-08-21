@@ -1,0 +1,391 @@
+<?php   //print_r($value);exit;?>
+<style type="text/css">
+	br{
+		clear: both;
+	}
+	#lb-back {
+		display: inline-block;
+		background-color: #ccc;
+		position: fixed;
+		top: 0%;
+		left: 0%;
+		width: 100%;
+		height: 100%;
+		z-index: 999;
+		-moz-opacity: 0.5;
+		opacity: .50;
+		filter: alpha(opacity=50);
+	}
+	.s-t-t {
+		display: inline-block;
+		width: 900px;
+	 	margin: 0px auto;
+		border: 0px solid #000;
+		background-color: #ccc;
+		overflow: hidden;
+	}
+
+.s-t-t-hold {
+  background-color: #fff;
+ /* width: 500px;
+  height: 300px;*/
+  position: absolute;
+  top: 30%;
+  left: 30%;
+  margin: 0px auto;
+  width: 500px;
+  
+  padding: 0px;
+  border: 10px solid #555555;
+  background-color: white;
+  z-index:1002;
+  overflow: auto;
+  -webkit-box-shadow: 0px 0px 10px #444;
+     -moz-box-shadow: 0px 0px 10px #444;
+          box-shadow: 0px 0px 10px #444;
+}
+</style>
+
+<div id="lb-back" style="display: none;"></div>
+<div class="s-t-t" style="display: none;">
+	<div class="s-t-t-hold">
+	<br/>
+	<div id="How_Many_Members_Div">
+	<form>
+		<label>How Many Principles : </label><input type="text" id="How_Many_Members" name="How_Many_Members"> <a id="Add_Fildes" style="margin-left:10px;margin-top:3px;">Add</a>
+		<div id="text_boxs_appends_div"></div><br/>
+		<a class="Cancel" id="Cancel_email_form">Cancel</a><a id="save_email_data_" class="Save">Save</a>
+	<br/>
+	</form>
+	</div>
+	<br/>
+	</div>
+</div>
+
+<script type="text/javascript" src="<?php   echo URL;?>views/bank/js/default.js"></script>
+
+<div id="Dashbord_Msg">
+	<?php  
+		echo '<h3><i class="fa fa-info-circle"></i>Manage  '.one.' </h3>';
+	?>
+</div>
+<div id="data_Insert">
+	<div id="links_tabs">
+		<a href="<?php   echo URL;?>bank"><i class="fa fa-align-justify"></i>bank Details</a>
+		<a href="<?php   echo URL;?>bank/bank_Add"><i class="fa fa-plus"></i>bank Add</a>
+		<a href="<?php   echo URL;?>bank/bank_File_Upload"><i class="fa fa-arrow-circle-o-up"></i>bank File UpLoad</a>
+		<a class="prese"><i class="fa fa-wrench"></i>bank Edit</a>
+	</div>
+	<div id="data_div">
+			<div class="row">
+
+				<?php  
+
+					foreach ($this->bank_Select['item_data'] as $key => $value) {
+						?>
+						<form action="<?php   echo URL;?>bank/Update_bank/<?php   echo $value['i_id']?>" method="POST" enctype="multipart/form-data">
+						<div class="col-md-4">
+							<div style="float:left;width:50%;">
+									
+									<br/>
+									
+									<label for="Item_Description">Bank Name <font color="red">*</font> </label><input type="text" name="bank_name" value="<?php   echo $value['bank_name'];?>" id="bank_name" placeholder="Bank Name"><br/>
+									
+							 	
+								</label><input type="submit" id="bank_add" value="Bank UpDate" style="width:25%;color:#fff;" name="save_data" class="btn btn-blue btn-block">
+									</div>
+
+									
+						
+						<?php  	
+					}
+				?>
+			</div>
+			</div>
+
+			</form>
+ 
+	
+</div>
+</div>
+</div>
+
+<script src="js/jquery.js"></script> 
+
+<script type="text/javascript">
+
+$(function () {	
+
+	$(document).on('click','#item_add',function(){
+		var Item_name = $('#Item_Name').val();
+		var Item_description = $('#Item_Description').val();
+		var Part_no = $('#part_no').val();
+		var Purchase_date = $('#purchase_date').val();
+		var Purchase_invoice_no = $('#purchase_invoice_no').val();
+		var Box = $('#box').val();
+		var Qty = $('#qty').val();
+		var Godown = $('#godown').val();
+		var Price = $('#price').val();
+		var Dead_stock = $('#dead_stock').val();
+		var Stock_minimum_quantity = $('#stock_minimum_quantity').val();
+		var Stock_maximum_quantity = $('#stock_maximum_quantity').val();
+
+		if(ValidateNo(Part_no,'Part No','part_no') == true)
+		if(allLetter(Item_name,'Model Name','Item_Name') == true)
+		if(allLetter(Item_description,'Item Name','Item_Description') == true)
+		if(Purchase_date != "" || Purchase_date != null)
+		//if(ValidateNo(Purchase_invoice_no,'Purchase Invoice No','purchase_invoice_no') == true)
+		//if(ValidateNo(Box,'Rack','box') == true)
+		if(ValidateNo(Qty,'Qty','qty') == true)
+		//if(allLetter(Godown,'Godown','godown') == true)
+		//if(ValidatePrice(Price,'Price','price') == true)
+		//if(ValidateNo(Dead_stock,'Dead Stock','dead_stock') == true)
+		//if(ValidateNo(Stock_minimum_quantity,'Stock Minimum Quantity','stock_minimum_quantity') == true)
+		//if(ValidateNo(Stock_maximum_quantity,'Stock Maximum Quantity','stock_maximum_quantity') == true)
+			return true;
+		 
+		
+		return false;
+	});
+	
+	$(document).on('paste','#part_no',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+
+	$(document).on('paste','#purchase_invoice_no',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+
+	$(document).on('paste','#qty',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+
+	$(document).on('paste','#box',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+
+	$(document).on('paste','#price',function(){
+		setTimeout(function(){
+			ValidatePrice();
+		},0);
+	});
+
+	$(document).on('paste','#dead_stock',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+	$(document).on('paste','#stock_minimum_quantity',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+	$(document).on('paste','#stock_maximum_quantity',function(){
+		setTimeout(function(){
+			ValidateNo();
+		},0);
+	});
+
+	$(document).on('paste','#Item_Name',function(){
+		setTimeout(function(){
+			allLetter();
+		},0);
+	});
+	$(document).on('paste','#Item_Description',function(){
+		setTimeout(function(){
+			allLetter();
+		},0);
+	});
+
+	$(document).on('paste','#godown',function(){
+		setTimeout(function(){
+			allLetter();
+		},0);
+	});
+ 
+
+	function notEmpty(selname,text,id){
+		if(selname == '' || selname == null){
+			alert(text+' Can Not Be Empty..');
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else{  
+			$('#'+id).css('border','1px solid green');
+			return true;
+		}
+	}
+
+	function allLetter(uname,text,id){
+		var regex = new RegExp("^[a-zA-Z0-9*&#()-/., ]+$");
+	    var ids = $('#'+id).val();
+		if(ids == '' || ids == null){
+			alert(text+' Can Not Be Empty. must have alphabet & characters only.');
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}
+		else if(!regex.test(uname)){  
+			alert(text+' must have alphabet & characters only');  
+			$('#'+id).focus();  
+			return false;  
+		}else{
+			$('#'+id).css('border','1px solid green');
+			return true;
+		}  
+	}
+
+/*	function ValidateEmail(uemail,text,id){  
+		var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;  
+		if(uemail == '' || uemail == null){
+			alert(text+' Can Not Be Empty..');
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else if(uemail.match(mailformat)){
+			$('#'+id).css('border','1px solid green');
+			return true;
+		}else{  
+			alert("You have entered an invalid email address!");  
+			$('#'+id).focus();  
+			return false;  
+		}
+	}*/
+
+ 
+	
+	$("#price").bind('keypress', function (event) {
+	    var regex = new RegExp("^[0-9.]+$");
+	    var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+	    if (!regex.test(key)) {
+	       event.preventDefault();
+	       return false;
+	    }
+	});
+
+	$("#part_no").bind('keypress', function (event) {
+	    var regex = new RegExp("^[0-9]+$");
+	    var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+	    if (!regex.test(key)) {
+	       event.preventDefault();
+	       return false;
+	    }
+	});
+ 
+
+	$('#purchase_invoice_no').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+
+
+	$('#qty').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+
+	function ValidatePrice(values,msg,id){
+		var regex = new RegExp("^[0-9.]+$");
+       	var ids = $('#'+id).val();
+		if(ids == "" || ids == null){
+			alert('Please enter '+msg);
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else if(!regex.test(values)){
+			alert(msg+' must be numbers only.');
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else{
+			$('#'+id).css('border','1px solid green');
+			return true;
+		}
+
+	}
+
+	function ValidateNo(values,msg,id) {
+		var regex = new RegExp("^[0-9]+$");
+       	var ids = $('#'+id).val();
+		if(ids == "" || ids == null){
+			alert('Please enter '+msg);
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else if(!regex.test(values)){
+			alert(msg+' must be numbers only.');
+			$('#'+id).focus();
+			$('#'+id).css('border','1px solid red');
+			return false;
+		}else{
+			$('#'+id).css('border','1px solid green');
+			return true;
+		}
+
+    }
+
+
+	$('#box').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+
+	
+	$('#price').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+
+	 
+	$('#dead_stock').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+
+ 
+	$('#stock_minimum_quantity').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+ 
+
+	$('#stock_maximum_quantity').keypress(function (event) {
+    var keycode = event.which;
+    if (!(event.shiftKey == false && (keycode == 46 || keycode == 8 || keycode == 37 || keycode == 39 || (keycode >= 48 && keycode <= 57)))) {
+        event.preventDefault();
+    }
+	});
+ 
+	$("#Item_Name, #Item_Description, #godown").bind('keypress', function (event) {
+	    var regex = new RegExp("^[a-zA-Z0-9*&#()-/., ]$");
+	    var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+	    if (!regex.test(key)) {
+	       event.preventDefault();
+	       return false;
+	    }
+	});
+
+	 
+});
+
+</script>

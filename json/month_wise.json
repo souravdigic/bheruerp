@@ -1,0 +1,45 @@
+{
+				"chart": {
+					"formatnumberscale":"0",
+					"caption": "DELTON PNEUMATICS",
+					"subCaption": "Month Wise Quotation Reports ",
+					"xAxisName": "Daily",
+					"theme": "zune"
+				},
+				"data":[{ 
+					"label":"Jan 2018\n",
+             		"value":"151 Q"
+				} ,{ 
+					"label":"Feb 2018\n",
+             		"value":"61 Q"
+				} ,{ 
+					"label":"Mar 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Apr 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"May 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Jun 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Jul 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Aug 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Sep 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Oct 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Nov 2018\n",
+             		"value":"0 Q"
+				} ,{ 
+					"label":"Dec 2018\n",
+             		"value":"0 Q"
+				} ]}

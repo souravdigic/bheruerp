@@ -1,0 +1,227 @@
+<html><meta http-equiv="Content-Type" content="text/html; charset=Windows-1252"><body>
+<div class="PageContainer">
+<!-- DIV START -->
+
+<link rel="stylesheet" type="text/css" href="http://localhost/SMS/public/css/styles.css" media="screen" />
+
+
+<style type="text/css">
+
+div.label
+{
+	display: inline-block;
+	width: 160px;
+	line-height: 40px;
+	padding-left: 20px;
+	font-size: 14px;
+	float: left;
+}
+div.clear 
+{
+	clear: both;
+	border-bottom:1px solid #ccc;
+}
+h1.profile-pdf 
+{
+border: 1px solid #CCCCCC;
+font-weight: normal;
+margin:0px;
+margin-bottom: 5px;
+margin-top: 5px;
+background-color:#ccc;
+padding:5px;
+font-size: 14px;
+font-weight: bold;
+background: #eeeeee;
+
+-webkit-box-shadow : 0 2px 3px #ccc;
+-moz-box-shadow    : 0 2px 3px #ccc;
+box-shadow         : 0 2px 3px #ccc;
+
+}
+</style>
+
+<div style="margin:0px auto;width:800px;">
+<div id="header">
+
+	<div style="height:70px;line-height:70px;font-size:20px;color:#fff;padding-left:10px;" >
+		IMark Software Solutions
+	</div>
+</div>
+
+<!-- Page Heading -->
+<div class="SubPageHeader">
+	<div style="float:left;width:550px;">Vidya Sagar Gudeti </div>
+	<div style="float:right;color:#000;">Admission ID : 1001	</div>
+</div>
+<!-- Page Heading -->
+
+
+
+		<br/>
+
+		<div style="clear:both;"></div>
+
+		<!-- Personal -->
+
+		<h1 class="profile-pdf">Personal Information</h1>
+
+			<div style="float:right;width:120px;border:1px solid #999;">
+			<img src="http://localhost/SMS/public/images/Students_Photos/1001.jpg">
+			</div>
+
+		<div class="row" id="Personal" style="width:630px;float:left;" >
+
+				<div class="label" style="width:120px;">First Name</div>
+				<div class="label" style="width:120px;"><b>:</b> Vidya</div>
+
+				<div class="label" style="width:120px;">Middle Name</div>
+				<div class="label" style="width:120px;"><b>:</b> Sagar</div>
+
+				<div class="clear"></div>
+
+				<div class="label" style="width:120px;">Last Name</div>
+				<div class="label" style="width:120px;"><b>:</b> Gudeti</div>
+
+				<div class="label" style="width:120px;">Gender</div>
+				<div class="label" style="width:120px;"><b>:</b> Male</div>
+
+				<div class="clear"></div>
+
+				<div class="label" style="width:120px;">Date of Birth</div>
+				<div class="label" style="width:120px;"><b>:</b> 01-01-2013</div>
+
+				<div class="label" style="width:120px;">Religion</div>
+				<div class="label" style="width:120px;"><b>:</b> Christian</div>
+
+				<div class="clear"></div>
+
+				<div class="label" style="width:120px;">Blood Group</div>
+				<div class="label" style="width:120px;"><b>:</b> O+</div>
+
+
+
+		</div>
+
+		<!-- END Personal -->
+		<div style="clear:both;"></div>
+
+
+		<!-- School -->
+		<h1 class="profile-pdf">School Information</h1>
+
+
+		<div class="row" id="School" >
+
+			<div class="label">Campus</div>
+			<div class="label"><b>:</b> Campus - 1 </div>
+
+			<div class="label">Class</div>
+			<div class="label"><b>:</b> 2 </div>
+
+			<div class="clear"></div>
+
+			<div class="label">Section</div>
+			<div class="label"><b>:</b> B </div>
+
+			<div class="label">Section</div>
+			<div class="label"><b>:</b> Resident</div>
+
+			
+
+		</div>
+
+		<!-- END School -->
+		<div style="clear:both;"></div>
+
+
+		<!-- Fee -->
+		<h1 class="profile-pdf">Fee Information</h1>
+
+		<div class="row" id="Fee" >
+
+			<div class="label">Annual Fee</div>
+			<div class="label"><b>:</b> 10</div>
+
+			<div class="label">Security Deposit</div>
+			<div class="label"><b>:</b> 10</div>
+
+			<div class="clear"></div>
+
+			<div class="label">Computer Fee</div>
+			<div class="label"><b>:</b> 10</div>
+
+			<div class="label">Transport Fee</div>
+			<div class="label"><b>:</b> 10</div>
+
+			
+
+		</div>
+
+		<!-- END Fee -->
+		<div style="clear:both;"></div>
+
+
+		<!-- Contact -->
+		<h1 class="profile-pdf">Contact Information</h1>
+		<div class="row" id="Contact" >
+
+			<div class="label">Parent/Guardian 1</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="label">Parent/Guardian 2</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="clear"></div>
+
+			<div class="label">Address Line 1</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="label">Address Line 2</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="clear"></div>
+
+			<div class="label">State</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="label">City</div>
+			<div class="label"><b>:</b> me</div>
+
+			<div class="clear"></div>
+
+			<div class="label">Pin Code</div>
+			<div class="label"><b>:</b> 11</div>
+
+			<div class="label">Parent E-mail</div>
+			<div class="label"><b>:</b> me@me.com</div>
+
+			<div class="clear"></div>
+
+			<div class="label">Phone 1</div>
+			<div class="label"><b>:</b> 11</div>
+
+			<div class="label">Phone 2</div>
+			<div class="label"><b>:</b> 11</div>
+
+			
+
+		</div>
+
+		<!-- END Contact -->
+		<div class="clear"></div>
+
+		
+
+
+
+	</form>
+
+</div>
+
+
+<!-- END DIV -->
+
+
+</div>
+</body></html>

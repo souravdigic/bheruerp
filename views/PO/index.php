@@ -1,0 +1,266 @@
+<script type="text/javascript" src="<?php   echo URL;?>public/js/jquery_1.9.min.js"></script>
+<script type="text/javascript" src="<?php   echo URL;?>public/js/jquery-ui.js"></script>
+
+
+
+
+<link href="<?php   echo URL;?>public/css/jquery-ui.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="<?php   echo URL;?>views/PO/js/entry_edit.js"></script>
+<div id="Dashbord_Msg">
+	<?php  
+		echo '<h3><i class="fa fa-info-circle"></i>Manage  '.one.' </h3>';
+	?>
+</div>
+<?php   $Error = Session::get('Error'); if(!empty($Error)){ echo '<div class="Error" style="display:block;">';echo $Error;echo '</div>';unset($_SESSION['Error']);} ?>
+<?php   $Success = Session::get('Success'); if(!empty($Success)) { echo '<div class="Success" style="display:block;">'; echo $Success; unset($_SESSION['Success']); echo '</div>'; } ?>
+<div id="data_Insert">
+	<div id="links_tabs">
+		<a href="<?php   echo URL;?>PO" class="prese"><i class="fa fa-align-justify"></i>Purchase Order Details</a>
+		<a href="<?php   echo URL;?>PO/Sale_Bill"><i class="fa fa-plus"></i>Purchase Order Add</a>
+		<a><i class="fa fa-wrench"></i>Purchase Order Edit</a>
+	</div>
+	<input type="hidden" id="eamil_v" value="<?php echo $Email;?>">
+	<div id="data_div">
+  <label> Search Supplier :</label><input type="text" id="Name_Mobile"> <label style="width:80px;">PO No : </label> <input type="text" id="Invoice_No" style="width:110px;"> <a class="btn btn-blue" id="invice_get_data" style="margin-left:5px;color:#fff;">GO</a>
+		<table id="data_border" style="border-collapse: collapse">
+			<thead>
+				<tr>
+				<?php  
+					if($Email == 'admin@bheru.in'){
+						$email_sms = '<td class="main_span" style="width:5%;">Send</td>';
+					}else{
+						$email_sms = '';
+					}
+				?>
+					<td class="main_span" style="width:25%;">Company Name</td>
+          <td class="main_span" style="width:17%;">Email</td>
+          <td class="main_span" style="width:8%;">Date</td><td class="main_span" style="width:8%;">Time</td><td class="main_span" style="width:8%;">Tin Number</td><td class="main_span" style="width:7%;">Invoice No</td><td class="main_span" style="width:5%;">For</td><td class="main_span" style="width:7%;">Made By</td><td class="main_span" style="width:15%;">Actions</td><?php echo $email_sms;?>
+				</tr>
+			</thead>
+
+			<tbody id="Customer_Details_Data_Div_">
+				<tr id="img_"><td><img src="<?php echo URL;?>public/images/loader_H.gif"></td></tr>
+			</tbody>
+			<div class="pagination" id="pagination"></div>
+		</table>
+	</div>
+	
+</div>
+
+<script>
+	$(function(){
+    $(document).on('click','#invice_get_data',function(){
+      var Invoice_No = $('#Invoice_No').val();
+      var Name_Mobile = $('#Name_Mobile').val();
+     
+        invice_get_data_(Name_Mobile,Invoice_No);
+     
+    });
+
+    $('#Invoice_No').keyup(function(){
+        var numberRegex = /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+        var str = $(this).val();
+        $('#Name_Mobile').val('');
+        if(numberRegex.test(str)) {
+          
+        }else{
+            alert('not number...');
+            return false;
+        }
+     });
+
+     $('#Name_Mobile').keyup(function(){
+         $('#Invoice_No').val('');
+     });
+
+    
+  });
+
+function invice_get_data_(Name_Mobile,Invoice_No){
+  var eamil_v = $('#eamil_v').val();
+  $('#Customer_Details_Data_Div_').html('');
+  $('#Customer_Details_Data_Div_').html('<span>Loading Please Wait</span>');  
+
+  $.getJSON(URL+"PO/invice_get_data_all/",{Name_Mobile:Name_Mobile,Invoice_No:Invoice_No},function (data) {
+
+    $('#Customer_Details_Data_Div_').html('');
+    for (var i = 0; i < data.length; i++) {
+        if(data[i].on_or_off == 'off'){
+          var on_or_off = '<a href="'+URL+'PO/invoice_edit_approval/'+data[i].s_i_b_b_t_id+'---'+data[i].on_off_code+'" class="link_icon_sty"><i class="fa fa-toggle-off" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;border:1px solid #ededed;background-color: #f7f7f7;color: #900;"></i></a>';
+        }else{
+          var on_or_off = '<a href="'+URL+'PO/invoice_edit_approval/'+data[i].s_i_b_b_t_id+'---'+data[i].on_off_code+'" class="link_icon_sty"><i class="fa  fa-toggle-on" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;border:1px solid #ededed;background-color: #f7f7f7;color: rgba(37, 129, 19, 1);"></i></a>';
+        }
+        if(data[i].delete_ == '0'){
+          var sty_ = 'text-decoration:none;';
+        }else{
+          var sty_ = '';
+        }
+
+        if(eamil_v == 'admin@bheru.in'){
+            $('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;'+sty_+'">'+data[i].company_name+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].date_+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].time_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].tin_number+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].invoice_number+'</td><td class="data_span" style="width:6%;'+sty_+'">'+data[i].for_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].made_it.replace('@deltongroup.in','')+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'PO/Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a><a href="'+URL+'PO/Invoice_Edit/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-wrench" style="width:14%;margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;color: #fbfbfb;"></i></a> <a href="'+URL+'PO/Invoice_Delete/'+data[i].rand_code+'---'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-trash-o" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;background-color: #d84a38;color: #fbfbfb;"></i></a>'+on_or_off+'</td><td class="data_span" style="width:10%;"><a href="'+URL+'PO/Email_Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-share-square-o" style="margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;width:100%;color: #fbfbfb;"></i></a></td></tr>');
+        }else{
+            $('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;'+sty_+'">'+data[i].company_name+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].date_+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].time_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].tin_number+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].invoice_number+'</td><td class="data_span" style="width:6%;'+sty_+'">'+data[i].for_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].made_it.replace('@deltongroup.in','')+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'PO/Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a><a href="'+URL+'PO/Invoice_Edit/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-wrench" style="width:14%;margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;color: #fbfbfb;"></i></a></td></tr>');
+        }
+
+       
+      
+    }
+
+  });
+}
+
+function fetch_all_data (page,id) {
+  var eamil_v = $('#eamil_v').val();
+  
+  $('#Customer_Details_Data_Div_').html('');
+  $('#Customer_Details_Data_Div_').html('<span>Loading Please Wait</span>');  
+
+  $.getJSON(URL+"PO/Invoice_Details/",{page:page,id:id},function (data) {
+
+    $('#Customer_Details_Data_Div_').html('');
+    for (var i = 0; i < data.length; i++) {
+
+      
+        if(data[i].on_or_off == 'off'){
+          var on_or_off = '<a href="'+URL+'PO/invoice_edit_approval/'+data[i].s_i_b_b_t_id+'---'+data[i].on_off_code+'" class="link_icon_sty"><i class="fa fa-toggle-off" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;border:1px solid #ededed;background-color: #f7f7f7;color: #900;"></i></a>';
+        }else{
+          var on_or_off = '<a href="'+URL+'PO/invoice_edit_approval/'+data[i].s_i_b_b_t_id+'---'+data[i].on_off_code+'" class="link_icon_sty"><i class="fa  fa-toggle-on" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;border:1px solid #ededed;background-color: #f7f7f7;color: rgba(37, 129, 19, 1);"></i></a>';
+        }
+        if(data[i].delete_ == '0'){
+          var sty_ = 'text-decoration:none;';
+        }else{
+          var sty_ = '';
+        }
+         var select='<select onchange="po_email_status(this.value,this.id)" id="option_'+data[i].s_i_b_b_t_id+'">';
+         select=select+'<option value="">Please Select Email</option>';
+        var option=data[i].multiple_emails;
+        if(option!='')
+        {
+        var options=option.split("__||");
+       
+        for(var p=0;p<options.length-1;p++)
+        {
+          var temp=options[p].split("|||");
+
+select=select+'<option value="'+temp[0]+'">'+temp[1]+'</option>';
+        }
+      }
+        var select=select+'</select>';
+      if(data[i].multiple_emails=='')
+      {
+var t='<a href="'+URL+'PO/Email_Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-share-square-o" style="margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;width:100%;color: #fbfbfb;"></i></a>';
+      }
+      else
+      {
+        var t='';
+      }
+  
+        if(eamil_v == 'admin@bheru.in'){
+            $('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:25%;border-left: 0px solid #c3c5ce;'+sty_+'">'+data[i].company_name+'</td><td class="data_span" style="width:17%;border-left: 0px solid #c3c5ce;'+sty_+'">'+select+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].date_+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].time_+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].tin_number+'</td><td class="data_span" style="width:7%;'+sty_+'">'+data[i].invoice_number+'</td><td class="data_span" style="width:5%;'+sty_+'">'+data[i].for_+'</td><td class="data_span" style="width:7%;'+sty_+'">'+data[i].made_it.replace('@deltongroup.in','')+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'PO/Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a><a href="'+URL+'PO/Invoice_Edit/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-wrench" style="width:14%;margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;color: #fbfbfb;"></i></a><a href="'+URL+'PO/Invoice_Delete/'+data[i].rand_code+'---'+data[i].s_i_b_b_t_id+'" class="link_icon_sty"><i class="fa fa-trash-o" style="margin-top: 3.4px;width:14%;margin-bottom: 0px;background-color: #d84a38;color: #fbfbfb;"></i></a></td><td  id="email_select_'+data[i].s_i_b_b_t_id+'"class="data_span" style="width:10%;">'+t+'</td></tr>');
+        }else{
+            $('#Customer_Details_Data_Div_').append('<tr><td class="data_span" style="width:30%;border-left: 0px solid #c3c5ce;'+sty_+'">'+data[i].company_name+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].date_+'</td><td class="data_span" style="width:8%;'+sty_+'">'+data[i].time_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].tin_number+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].invoice_number+'</td><td class="data_span" style="width:6%;'+sty_+'">'+data[i].for_+'</td><td class="data_span" style="width:10%;'+sty_+'">'+data[i].made_it.replace('@deltongroup.in','')+'</td><td class="data_span" style="padding-top:0px;width:8%;"><a href="'+URL+'PO/Invoice_Print/'+data[i].s_i_b_b_t_id+'" class="link_icon_sty" target="_blank"><i class="fa fa-file-pdf-o" style="margin-top: 3.4px;margin-bottom: 0px;margin-left: 15px;background-color: #0088cc;width:14%;color: #fbfbfb;"></i></a><a href="#" class="link_icon_sty"><i class="fa fa-wrench" style="width:14%;margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;color: #fbfbfb;"></i></a></td></tr>');
+        }
+
+       
+      
+    }
+
+    pagination_buttons(data[0].lastpage,page);
+    
+  });
+}
+
+function po_email_status(value,id)
+{
+var cn=id.split("_");
+var cn=cn[1];
+
+if(value=='')
+{
+return false;
+}
+
+$.ajax({
+url:URL+"PO/get_email_status/"+value,
+type:"POST",
+success:function(data)
+{
+
+if(data=='0')
+{
+$("#email_select_"+cn).html('<a href="'+URL+'PO/Email_Invoice_Print/'+cn+'.'+value+'" class="link_icon_sty"><i class="fa fa-share-square-o" style="margin-top: 3.4px;margin-bottom: 0px;background-color: #D8AB38;width:100%;color: #fbfbfb;"></i></a>');
+}
+else
+{
+  $("#email_select_"+cn).html('<font color="green">Sent</font>');
+}
+}
+
+
+});
+}
+
+fetch_all_data(1,'');
+
+function pagination_buttons (lastpage_id,page) {
+
+  var pn=page; var lastPage = lastpage_id
+
+  if(pn < 1) { pn = 1; } else if(pn > lastPage) { pn = lastPage; }
+   
+  var centerPages = ""; var sub1 = pn - 1; var sub2 = pn - 2; var add1 = pn + 1; var add2 = pn + 2;
+
+  if (pn == 1) {
+
+    centerPages += '<span onclick=pagination('+pn+') class="pagination_active">'+pn+'</span>';
+    centerPages += '<span onclick=pagination('+add1+')>'+add1+'</span>';
+  }
+  else if (pn == lastPage) {
+    centerPages += '<span onclick=pagination('+sub1+')>'+sub1+'</span>';
+    centerPages += '<span onclick=pagination('+pn+') class="pagination_active">'+pn+'</span>';
+  }
+  else if (pn > 2 && pn < (lastPage - 1)) {
+    centerPages += '<span onclick=pagination('+sub2+')>'+sub2+'</span>';
+    centerPages += '<span onclick=pagination('+sub1+')>'+sub1+'</span>';
+    centerPages += '<span onclick=pagination('+pn+') class="pagination_active">'+pn+'</span>';
+    centerPages += '<span onclick=pagination('+add1+')>'+add1+'</span>';
+    centerPages += '<span onclick=pagination('+add2+')>'+add2+'</span>';
+  }
+  else if (pn > 1 && pn < lastPage) {
+    centerPages += '<span onclick=pagination('+sub1+')>'+sub1+'</span>';
+    centerPages += '<span onclick=pagination('+pn+') class="pagination_active">'+pn+'</span>';
+    centerPages += '<span onclick=pagination('+add1+')>'+add1+'</span>';
+  }
+
+  var paginationDisplay = "";
+
+  if (lastPage != "1") {
+
+    if (pn != 1) {
+
+      previous = pn - 1;
+      paginationDisplay +=  '<span onclick=pagination(1) class="p_back" style="border-right:1px solid #CCCCCC;"><img src="public/images/first.gif" /></span>';
+      paginationDisplay +=  '<span onclick=pagination('+previous+') class="p_back" style="border-right:1px solid #CCCCCC;"><img src="public/images/back.gif" /></span>';
+    }
+
+    paginationDisplay += centerPages ;
+
+    if (pn != lastPage) {
+
+      nextPage = pn + 1;
+      paginationDisplay +=  '<span onclick=pagination('+lastPage+') class="p_next"><img src="public/images/last.gif" /></span>';
+      paginationDisplay +=  '<span onclick=pagination('+nextPage+') class="p_next"><img src="public/images/next.gif" /></span>';
+    }
+  }
+
+
+  $('#pagination').html(paginationDisplay);
+  
+}
+
+function pagination (page) {
+  fetch_all_data(page,'');
+}
+
+
+</script>

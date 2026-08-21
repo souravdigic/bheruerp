@@ -1,0 +1,85 @@
+<script>
+	$(document).ready(function () {
+		
+		$.getJSON(URL+"Country_State_City/countrys_details",function (data) {
+			var con_id = $('#Country_Id').val();
+			$('#Span_Country_Name').html('<select id="Country_Name" name="Country_Name"><option value="">Country</option></select>');
+			
+			for (var i = 0; i < data.length; i++) {
+				$('#Country_Name').append('<option value="'+data[i].country_id+'">'+data[i].country_name+'</option>');			
+			}
+			$('#Country_Name').selectBoxIt();
+		});
+
+		$(document).on('change','#Country_Name', function(){
+				var con_id = $(this).val();
+				
+				 $.ajax({
+			        url: URL+"Country_State_City/States_detailsByID",
+			        type: "post",
+			        data: {"con_id":con_id},
+			        dataType : "json",
+			        success: function(data){
+			            $('#Span_State_Name').html('<select id="State_Name" name="State_Name"><option value="">State</option></select>');
+						$(data).each(function() {
+					 	 	$('#State_Name').append('<option value="'+this.id+'">'+this.statename+'</option>');					   
+						});
+						$('#State_Name').selectBoxIt();
+			        },
+			        error:function(){
+			            $('#Span_State_Name').html('<select id="State_Name" name="State_Name"><option value="">State</option></select>');
+			        }
+			    });
+				
+			});
+
+		$('#save_company').click(function(){
+			var Country_Name = $('#Country_Name').val();
+			var State_Name = $('#State_Name').val();
+			if(Country_Name == '' || Country_Name == null || State_Name == '' || State_Name == null){
+				alert('Fields are mandatory..?');
+				return false;
+			}
+		});
+		
+	});
+
+</script>
+<div id="Dashbord_Msg">
+	<?php  
+		echo '<h3><i class="fa fa-info-circle"></i>Manage City Add </h3>';
+	?>
+</div>
+<div id="data_Insert">
+	<div id="links_tabs">
+		<a href="<?php   echo URL;?>Country_State_City/City_Info"><i class="fa fa-align-justify"></i>Citys Details</a>
+		<a href="<?php   echo URL;?>Country_State_City/City_Add" class="prese"><i class="fa fa-plus"></i>Citys Add</a>
+		<a><i class="fa fa-wrench"></i>Citys Edit</a>
+	</div>
+	<div id="data_div">
+		<div id="data_border" style="border-top: 1px solid #CDCDCD;padding:0.1%;border-bottom: 1px solid #CDCDCD;">
+			<br/>
+			<form action="<?php   echo URL;?>Country_State_City/City_Insert" method="POST">
+				<div style="float:left;width:50%;">
+							<label>Country Name <font color="red">*</font> </label>
+							<span id="Span_Country_Name">
+								<select id="Country_Name" Name="Country_Name">
+									<option value="">Country</option>
+								</select>
+							</span><br/><br/>
+							<label>State Name <font color="red">*</font> </label>
+							<span id="Span_State_Name">
+								<select id="State_Name" Name="State_Name">
+									<option value="">State</option>
+								</select>
+							</span><br/><br/>
+							<label>City Name <font color="red">*</font> </label>
+							<input type="text" id="City_Name" name="City_Name" placeholder="City Name" required>
+							<label></label><input type="submit" id="save_company" value="City Add" name="save_data" class="btn btn-blue btn-block">
+				</div>
+				
+			</form>
+		</div>
+	</div>
+	
+</div>
